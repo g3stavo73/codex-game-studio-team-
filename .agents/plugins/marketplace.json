@@ -1,0 +1,12 @@
+{
+  "name": "local-repo",
+  "interface": { "displayName": "Time de criação no Codex" },
+  "plugins": [
+    {
+      "name": "codex-game-studio-team",
+      "source": { "source": "local", "path": "./plugins/codex-game-studio-team" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
