@@ -1,20 +1,27 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-game-studio-team",
-  "version": "0.1.0",
-  "description": "A Codex-led team for designing and building games, Roblox experiences, websites, interactive prototypes, and Blender assets.",
+  "version": "0.2.0",
+  "description": "A coordinated Codex toolkit for games, Roblox experiences, websites, prototypes, and Blender assets.",
+  "keywords": [
+    "game-development",
+    "roblox",
+    "blender",
+    "web-development",
+    "team-orchestration"
+  ],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/team-orchestrator/SKILL.md",
       "interface": {
         "displayName": "Codex Game Studio Team",
-        "shortDescription": "A coordinated Codex team for games, websites, and 3D assets.",
-        "longDescription": "The main Codex agent plans and coordinates specialized builder, programmer, game designer, Roblox reviewer, Blender asset maker, and QA roles. The agents inherit the active Codex model and session permissions.",
-        "developerName": "Codex Local",
+        "shortDescription": "Plan and build games, websites, and 3D assets with a coordinated Codex team.",
+        "longDescription": "Codex coordinates specialized game designer, builder, programmer, Roblox reviewer, Blender asset maker, and QA workflows. Custom agent profiles are included separately for project or user-level installation.",
+        "developerName": "Codex Game Studio Team",
         "category": "Productivity",
         "defaultPrompt": [
           "Use the Codex Game Studio Team to plan and build this game or website.",
-          "Have the team review this Roblox experience for concrete security and performance risks."
+          "Review this Roblox experience for concrete correctness, security, and performance risks."
         ]
       }
     }

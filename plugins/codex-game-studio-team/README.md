@@ -1,18 +1,68 @@
 # Codex Game Studio Team
 
-This local plugin packages repeatable workflows for building games, Roblox experiences, websites, interactive prototypes, and Blender assets. Personal custom agents are installed under `~/.codex/agents/` so they can be used across projects; matching project-scoped profiles live in this workspace's `.codex/agents/`. The primary Codex session remains the coordinator and supplies the model and permissions inherited by its sub-agents.
+Use this plugin to coordinate repeatable workflows for games, Roblox experiences, websites, interactive prototypes, and Blender assets. Codex stays responsible for requirements, task assignment, and integration; specialized agents handle bounded pieces of the work.
 
-## Included roles
+## What's included
 
-- `game_designer`: designs gameplay and acceptance criteria without editing files.
-- `builder`: creates player-facing maps, layouts, UI, pages, and prototypes.
-- `programmer`: implements runtime and application logic.
-- `blender_asset_maker`: creates procedural Blender assets and exports.
-- `roblox_reviewer`: read-only review of Roblox correctness, security, and performance.
-- `qa_analyst`: performs checks only when explicitly asked.
+- Five reusable skills for team orchestration, game building, game programming, Roblox review, and Blender asset creation.
+- Six custom agent profile templates in `agents/`.
+- A safe installer for copying profiles into a project or user-level Codex configuration.
 
-## Local use
+| Profile | Focus | File access |
+| --- | --- | --- |
+| `game_designer` | Game loop, progression, levels, acceptance criteria | Read-only |
+| `builder` | Maps, UI, pages, prototypes, player-facing content | Assigned files |
+| `programmer` | Runtime behavior, Roblox Luau, application logic | Assigned files |
+| `blender_asset_maker` | Procedural Blender assets and exports | Assigned files |
+| `roblox_reviewer` | Roblox correctness, security, performance | Read-only |
+| `qa_analyst` | Checks against user-approved criteria | Checks only when requested |
 
-The workspace contains a repo marketplace at `.agents/plugins/marketplace.json` and enables this plugin in `.codex/config.toml`. Restart or refresh the Codex desktop app, open the **Plugins** directory, select the **Time de criação no Codex** local marketplace, and install **Codex Game Studio Team**. Then start a new chat in this workspace and ask Codex to use the team for a build or review.
+## Install the plugin from this repository
 
-The custom agent profiles are available globally and in this workspace. The plugin's skills provide reusable task workflows; they do not create an independent model or bypass the parent session's permissions.
+Run these commands from the repository root:
+
+```sh
+codex plugin marketplace add .
+codex plugin add codex-game-studio-team@local-repo
+```
+
+Refresh Codex if the plugin does not appear immediately. The repository marketplace is declared in `.agents/plugins/marketplace.json` and enabled for this workspace in `.codex/config.toml`.
+
+## Install the agent profiles
+
+Plugin skills and custom agent profiles are separate Codex features. Install the profiles with the included script:
+
+```sh
+python3 plugins/codex-game-studio-team/scripts/install_agents.py --target project
+```
+
+For all projects under your user account:
+
+```sh
+python3 plugins/codex-game-studio-team/scripts/install_agents.py --target user
+```
+
+The installer copies profiles to `.codex/agents/` or `$CODEX_HOME/agents/` (falling back to `~/.codex/agents/`). Existing files are kept by default. To intentionally replace matching profiles, add `--overwrite`:
+
+```sh
+python3 plugins/codex-game-studio-team/scripts/install_agents.py --target project --overwrite
+```
+
+You can preview the destination and planned files with `--dry-run`. Use `--destination PATH` to choose a custom output directory.
+
+## Use the team
+
+Start a new Codex conversation in the project and describe the outcome you want. For example:
+
+> Plan a small Roblox exploration game, build the first playable version, and review the server-side code for concrete exploit risks.
+
+Codex should delegate only independent tasks, keep ownership of integration, and summarize the changes and any handoffs. Agents inherit the active session's model, tools, and permissions; they do not have independent credentials or permission to publish changes unless the parent session is authorized to do so.
+
+## Repository layout
+
+```text
+agents/       Distributable custom agent profiles
+scripts/      Profile installation utility
+skills/       Reusable workflows invoked by Codex
+plugin.json   Plugin metadata and onboarding entry point
+```

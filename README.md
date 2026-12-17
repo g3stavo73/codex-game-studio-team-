@@ -1,25 +1,52 @@
 # Codex Game Studio Team
 
-A Codex-led plugin and team of specialized agents for designing and building Roblox experiences, games, websites, interactive prototypes, and Blender assets.
-
-The main Codex agent coordinates requirements, work assignments, and integration. The agents use the active Codex model and inherit the parent session's tools and permissions.
+A coordinated toolkit for designing and building games, Roblox experiences, websites, interactive prototypes, and Blender assets. Codex remains the lead: it clarifies requirements, assigns bounded work, and integrates the results from specialized agents.
 
 ## Team
 
-- `game_designer`: plans gameplay, progression, levels, and acceptance criteria.
-- `builder`: creates maps, layouts, UI, pages, and interactive presentation.
-- `programmer`: implements Roblox Luau and application logic.
-- `blender_asset_maker`: creates procedural 3D assets and exports.
-- `roblox_reviewer`: read-only review for Roblox correctness, security, and performance.
-- `qa_analyst`: runs checks only when explicitly requested.
+| Agent | Responsibility |
+| --- | --- |
+| `game_designer` | Gameplay loops, progression, levels, and acceptance criteria |
+| `builder` | Maps, player-facing spaces, interfaces, pages, and prototypes |
+| `programmer` | Roblox Luau, application behavior, backend logic, and data |
+| `blender_asset_maker` | Procedural 3D assets and export workflows |
+| `roblox_reviewer` | Read-only Roblox correctness, security, and performance review |
+| `qa_analyst` | Requested checks against stated acceptance criteria |
 
-## Install the local plugin
+Agents work under the active Codex session and inherit its model, tools, and permissions. They do not provide separate credentials or bypass the session's access controls.
 
-From this repository, run:
+## Quick start
+
+### Install the local plugin
+
+From the repository root, run:
 
 ```sh
 codex plugin marketplace add .
 codex plugin add codex-game-studio-team@local-repo
 ```
 
-The project-scoped agent profiles are in `.codex/agents/`. See `plugins/codex-game-studio-team/README.md` for plugin details.
+Refresh Codex if needed, then start a new conversation in the project.
+
+### Install the agent profiles
+
+The profiles are available at `.codex/agents/` for this project and in `plugins/codex-game-studio-team/agents/` as distributable templates. To install them into another project or your user profile, see [the plugin guide](plugins/codex-game-studio-team/README.md).
+
+## Example requests
+
+- “Planeje um protótipo Roblox de exploração com progressão simples.”
+- “Construa esta experiência usando o time e integre as mudanças no projeto.”
+- “Revise este código Roblox em busca de problemas concretos de segurança e desempenho.”
+- “Crie um asset Blender procedural pronto para importar no Roblox.”
+
+## Repository layout
+
+```text
+.agents/plugins/marketplace.json   Local plugin marketplace
+.codex/agents/                    Project-scoped Codex agent profiles
+plugins/codex-game-studio-team/   Plugin manifest, skills, and profile templates
+```
+
+## Contributing
+
+Keep agent responsibilities bounded, document meaningful changes, and preserve the distinction between read-only review and implementation. See [CHANGELOG.md](CHANGELOG.md) for release notes.
